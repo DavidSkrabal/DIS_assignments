@@ -17,6 +17,7 @@ This project is a web application developed for Assignment 4. It provides a fron
 *   **Database:** PostgreSQL, MongoDB.
 
 ### Demo video
+https://lut-my.sharepoint.com/:v:/g/personal/david_skrabal_student_lut_fi/IQBRlLZjavGoR6Y9Qg6FAjHtAbiq4xfn5ic-nUKND0bPSl0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6ZfXeN
 
 
 ### How to Run the Project locally
