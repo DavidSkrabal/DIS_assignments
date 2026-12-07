@@ -20,16 +20,17 @@ def db_clear():
     client.close()
     print("MongoDB database initialized successfully!")
 
-def get_all_data():
+def get_all_data(limit:int=50, offset:int=0):
     """Retrieve all data from the MongoDB database."""
     
     client, mongo_db = db_connect()
     collection = mongo_db["sales_dictionary"]
-    data = list(collection.find())
+    data = list(collection.find({}, {"_id": 0})
+                .sort("id", 1)
+                .skip(offset)
+                .limit(limit))
     client.close()
 
-    for item in data:
-        item["_id"] = str(item["_id"])  # Convert ObjectId to string for JSON serialization
     print("Data retrieved successfully!")
     return data
 
@@ -114,5 +115,5 @@ def get_next_id():
     client.close()
 
     if last_record and "id" in last_record:
-        return max(int(last_record["id"]) + 1, 1000)
+        return max(int(last_record["id"]) + 1, 1000000)
     return 1000

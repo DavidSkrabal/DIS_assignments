@@ -27,11 +27,42 @@ def db_init():
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS sales_dictionary (
         id SERIAL PRIMARY KEY,
-        Column_Name VARCHAR NOT NULL,
-        Description TEXT,
-        Data_Type VARCHAR,
-        Example_Value TEXT,
-        Business_Meaning TEXT
+        transaction_id VARCHAR,
+        order_id VARCHAR,
+        customer_id VARCHAR,
+        customer_name VARCHAR,
+        customer_age FLOAT,
+        customer_gender VARCHAR,
+        customer_segment VARCHAR,
+        order_date VARCHAR,
+        order_time VARCHAR,
+        sales_channel VARCHAR,
+        store_id VARCHAR,
+        store_name VARCHAR,
+        country VARCHAR,
+        region VARCHAR,
+        city VARCHAR,
+        product_id VARCHAR,
+        product_name VARCHAR,
+        product_category VARCHAR,
+        product_subcategory VARCHAR,
+        quantity INT,
+        unit_price FLOAT,
+        discount_percentage FLOAT,
+        sales_amount FLOAT,
+        cost_amount FLOAT,
+        profit FLOAT,
+        payment_method VARCHAR,
+        order_status VARCHAR,
+        shipping_method VARCHAR,
+        delivery_days FLOAT,
+        return_flag VARCHAR,
+        return_reason TEXT,
+        sales_representative VARCHAR,
+        promotion_code VARCHAR,
+        customer_rating FLOAT,
+        inventory_level FLOAT,
+        order_year INT
     )
     ''')
 
@@ -46,19 +77,20 @@ def db_clear():
     cursor.execute('DROP TABLE IF EXISTS sales_dictionary')
     db_close(conn, cursor, "PostgreSQL database cleared successfully!")
 
-def get_all_data():
+def get_all_data(limit:int=None, offset:int=0):
     conn = db_connect()
     cursor = conn.cursor()
-    cursor.execute("""
-        SELECT 
-            id AS "id",
-            Column_Name AS "Column_Name",
-            Description AS "Description",
-            Data_Type AS "Data_Type",
-            Example_Value AS "Example_Value",
-            Business_Meaning AS "Business_Meaning"
-        FROM sales_dictionary
-    """)
+    query = """
+        SELECT * FROM sales_dictionary
+        ORDER BY id ASC
+    """
+
+    if limit is not None:
+        query += " LIMIT %s OFFSET %s"
+        cursor.execute(query, (limit, offset))
+    else:
+        cursor.execute(query)
+    
     column_names = [desc[0] for desc in cursor.description]
     data = [dict(zip(column_names, row)) for row in cursor.fetchall()]
     
@@ -69,14 +101,7 @@ def get_data_by_id(emp_id):
     conn = db_connect()
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT 
-            id AS "id",
-            Column_Name AS "Column_Name",
-            Description AS "Description",
-            Data_Type AS "Data_Type",
-            Example_Value AS "Example_Value",
-            Business_Meaning AS "Business_Meaning"
-        FROM sales_dictionary
+        SELECT * FROM sales_dictionary
         WHERE id = %s
     """, (emp_id,))
     

@@ -1,4 +1,3 @@
-from fastapi import FastAPI
 import databaseSQL
 import databaseMongo
 import replication
@@ -26,7 +25,7 @@ def startup_event():
         dataSeed.seed_data()
         print("Database initialized with sample data.")
     else:
-        databaseSQL.init_db()
+        databaseSQL.db_init()
         print("Database initialized without sample data.")
 
 
@@ -41,15 +40,15 @@ def reset_endpoint():
     return {"message": "Database reset successfully.", "status": "ok"}
 
 @app.get("/api/sql")
-def read_data():
-    data = databaseSQL.get_all_data()
+def read_sql_data(limit: int = 50, offset: int = 0):
+    data = databaseSQL.get_all_data(limit=limit, offset=offset)
     if data is None:
         raise HTTPException(status_code=404, detail="Data not found")
     return data
 
 @app.get("/api/nosql")
-def read_data():
-    data = databaseMongo.get_all_data()
+def read_nosql_data(limit: int = 50, offset: int = 0):
+    data = databaseMongo.get_all_data(limit=limit, offset=offset)
     if data is None:
         raise HTTPException(status_code=404, detail="Data not found")
     return data

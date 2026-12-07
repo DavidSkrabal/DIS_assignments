@@ -4,8 +4,8 @@ import type { SaleData } from './structures';
  * Gets a list of all sql sales from the backend API.
  * @returns List of lines
  */
-export async function getAllSQL(): Promise<SaleData[]> {
-    const response = await fetch("http://localhost:8000/api/sql", {
+export async function getAllSQL(limit = 50, offset = 0): Promise<SaleData[]> {
+    const response = await fetch(`http://localhost:8000/api/sql?limit=${limit}&offset=${offset}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json"
@@ -36,8 +36,8 @@ export async function resetDatabase(): Promise<void> {
  * Gets a list of all no sql sales from the backend API.
  * @returns List of lines
  */
-export async function getAllNoSQL(): Promise<SaleData[]> {
-    const response = await fetch("http://localhost:8000/api/nosql", {
+export async function getAllNoSQL(limit = 50, offset = 0): Promise<SaleData[]> {
+    const response = await fetch(`http://localhost:8000/api/nosql?limit=${limit}&offset=${offset}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json"
