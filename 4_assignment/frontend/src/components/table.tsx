@@ -43,12 +43,7 @@ export default function DataTable<T extends Record<string, any>>({
                     <tbody>
                         {data.map((row, rowIndex) => (
                             <tr key={rowIndex} className="hover:bg-gray-50">
-                                {dataKeys.map((key, colIndex) => (
-                                    <td key={colIndex} className="align-middle">
-                                        {row[key]}
-                                    </td>
-                                ))}
-                                <td className="align-middle text-center">
+                                 <td className="align-middle text-center">
                                     <button 
                                         className="btn btn-danger btn-sm"
                                         onClick={() => onDelete(row)}
@@ -64,6 +59,11 @@ export default function DataTable<T extends Record<string, any>>({
                                         Edit
                                     </button>
                                 </td>
+                                {dataKeys.map((key, colIndex) => (
+                                    <td key={colIndex} className="align-middle">
+                                        {row[key]}
+                                    </td>
+                                ))}
                             </tr>
                         ))}
                     </tbody>

@@ -57,7 +57,7 @@ This project is a web application developed for Assignment 4. It provides a fron
 
 ### Features
 
-*   **Three parts of data (selected horizontally):** First 12 records exist in the SQL database, second 12 records exists in the NoSQL database and last 1/3 of records exists in both. 
+*   **Three parts of data (selected horizontally):** First 1/3 records exist in the SQL database, second 1/3 records exists in the NoSQL database and last 1/3 of records exists in both. 
 *   **Dummy Data:** Automatically seeds during initialization.
 *   **Full CRUD:** Create, Read, Update, and Delete operations for all three options.
 *   **UI:** A responsive React frontend styled with Bootstrap.
@@ -70,7 +70,7 @@ This project is a web application developed for Assignment 4. It provides a fron
 *   **Database:** PostgreSQL, MongoDB.
 
 ### Demo video
-https://lut-my.sharepoint.com/:v:/g/personal/david_skrabal_student_lut_fi/IQBRlLZjavGoR6Y9Qg6FAjHtAbiq4xfn5ic-nUKND0bPSl0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6ZfXeN
+https://lut-my.sharepoint.com/:v:/g/personal/david_skrabal_student_lut_fi/IQBtq4cQTrEcSKQmWo_K6FttAQHUPR1wRphDXMJ_saOs5_Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=nlydzw
 
 
 ### How to Run the Project locally

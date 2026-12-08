@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { SaleData } from './api/structures'
 import DataTable from './components/table'
 import DataForm, { type FormField } from './components/form'
-import { getAllSQL, getAllNoSQL, deleteSale, updateSale, createSale, resetDatabase, createSQLSale, createNoSQLSale } from './api/SaleApi'
+import { getAllSQL, getAllNoSQL, deleteSale, updateSale, createSale, createSQLSale, createNoSQLSale, resetDatabase } from './api/SaleApi'
 
 function App() {
   const LIMIT = 50;
@@ -13,6 +13,8 @@ const [nosqlOffset, setNosqlOffset] = useState(0);
   const [selectedSaleRow, setSelectedSaleRow] = useState<Partial<SaleData> | null>(null);
 
 const tableSaleHeaders = [
+  "Delete",
+  "Edit",
   "Transaction ID",
   "Order ID",
   "Customer ID",
@@ -49,8 +51,6 @@ const tableSaleHeaders = [
   "Customer Rating",
   "Inventory Level",
   "Order Year",
-  "Delete",
-  "Edit",
 ];
   const tableSaleKeys: (keyof SaleData)[] = [
   "transaction_id",
@@ -130,19 +130,6 @@ const saleFields: FormField<SaleData>[] = [
   { key: 'order_year', label: 'Order Year', type: 'number' },
 ];
     
-
-//   useEffect(() => {
-//     Promise.all([
-//         getAllSQL(),
-//         getAllNoSQL()
-//     ])
-//     .then(([sqlData, noSqlData]) => {
-//         setSaleSQL(sqlData);
-//         setSaleNoSQL(noSqlData);
-//     })
-//     .catch(error => console.error("Error through data loading:", error));
-// }, []);
-
 useEffect(() => {
     getAllSQL(LIMIT, sqlOffset)
         .then(setSaleSQL)
@@ -171,6 +158,7 @@ const handleDelete = async (rowToDelete: SaleData) => {
 
   const handleResetDatabases = async () => {
     try {
+        await resetDatabase();
         setSqlOffset(0);
         setNosqlOffset(0);
         const [sqlData, noSqlData] = await Promise.all([
